@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    background:#f5f5f5;
+}
+
+.sidebar{
+    width:280px;
+    min-height:100vh;
+    background:rgb(0, 1, 1);
+    padding:20px;
+}
+
+.logo{
+    text-align:center;
+    color:white;
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:10px;
+}
+
+.menu a{
+      color:white;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px;
+    border-radius:12px;
+    font-size:20px;
+    transition:.3s;
+}
+
+.menu a:hover{
+    background:#0d6efd;
+}
+
+.active{
+    background:#0d6efd;
+}
+
+.submenu{
+    display:none;
+    margin-left:30px;
+}
+
+.submenu a{
+    font-size:17px;
+    padding:12px;
+}
+ .main{
+    
+
+background:#f4f4f4;
+width: 90%;
+} 
+
+ .topbar{
+    background: wheat;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+ }
+ .topbar h1{
+    margin-left: 55px;
+    
+ }
+button a{
+    text-decoration: none;
+background:red;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+} 
+
+.content{
+padding:25px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card h2{
+color:#2563eb;
+margin-bottom:10px;
+}
+.seft{
+ background:white;
+margin-top: 16px;
+padding:10px;
+text-align: center;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+
+}
+
+table th,table td{
+padding:12px;
+border:1px solid #ddd;
+text-align:left;
+}
+
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+        💊Maskaxa shiil pharmacy
+    </div>
+     <ul class="menu">
+
+        <li>
+            <a href="home.html" class="active">
+                <i class="fas fa-house"></i>
+                Dashboard
+            </a>
+        </li>
+
+         <li>
+            <a href="#" id="customersBtn">
+                <i class="fas fa-users"></i>
+                 Customers
+            </a>
+            
+            <ul class="submenu" id="customersMenu">
+                <li>
+                    <a href="customer.html">
+                         <i class="fas fa-users"></i>
+                        Customer
+                    </a>
+                </li>
+                
+                 <a href="new.html">
+                        <i class="fas fa-user-plus"></i>
+                        New Customer
+                    </a>
+                </li>
+                 <a href="product.html">
+                        <i class="fas fa-user-plus"></i>
+                           product
+                    </a>
+                </li>
+
+                <li>
+                    <a href="patient.html">
+                       
+                        <i class="fa-solid fa-hospital-user"></i> Patient
+                        
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="product.html">
+                <i class="fas fa-truck"></i>
+                product
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fas fa-capsules"></i>
+                Inventory
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+   </div>
+   <div class="main">
+
+<div class="topbar">
+<h1>Maskaxa shiil pharmacy Dashboard</h1>
+<button ><a href="home.html">  <i class="fa-solid fa-right-from-bracket"></i> Logout</a></button>
+</div>
+
+<div class="seft">
+
+<h2>  <i class="fas fa-users"></i> Customers</h2>
+<table>
+<tr>
+ <th>ID</th>
+<th>Name</th>
+<th>phone</th>
+<th>Email</th>
+<th>Medicine</th>
+<th>Price</th>
+ <th>Debt</th>
+ <th>Date</th>
+</tr>
+
+
+<tr>
+<td>1234</td>
+<td>Ahmed macalin</td>
+<td>0619009597</td>
+<td>ahmedmacalin239@gmail.com</td>
+<td>Gaszol 40mg</td>
+<td>$2.5</td>
+<td>$900</td>
+<td>2/10/2025</td>
+</tr>
+
+<tr>
+<td>1237</td>
+<td>Hasan cali</td>
+<td>0612245766</td>
+<td>hasancali766@gmail.com</td>
+<td>Ampicillin 500mg Capsule</td>
+<td>$3.5</td>
+<td>$100</td>
+<td>2/11/2025</td>
+</tr>
+
+
+    
+    
+<script>
+$(document).ready(function(){
+
+    $("#customersBtn").click(function(e){
+        e.preventDefault();
+        $("#customersMenu").slideToggle(300);
+    });
+
+});
+</script>
+
+</body>
+</html>
